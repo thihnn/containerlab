@@ -1,0 +1,169 @@
+name: xai-lab10
+mgmt:
+  network: lab-mgmt
+  ipv4-subnet: 172.3.4.0/24
+topology:
+  defaults:
+    env:
+      CLAB_MGMT_PASSTHROUGH: "true"
+  nodes:
+    r1:
+      kind: linux
+      image: ubuntu-frr-sshd:latest
+      mgmt-ipv4: 172.3.4.11
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./config/r1:/lab-config:ro
+    r2:
+      kind: linux
+      image: ubuntu-frr-sshd:latest
+      mgmt-ipv4: 172.3.4.12
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./config/r2:/lab-config:ro
+    r3:
+      kind: linux
+      image: ubuntu-frr-sshd:latest
+      mgmt-ipv4: 172.3.4.13
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./config/r3:/lab-config:ro
+    r4:
+      kind: linux
+      image: ubuntu-frr-sshd:latest
+      mgmt-ipv4: 172.3.4.14
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./config/r4:/lab-config:ro
+    fw1:
+      kind: vyosnetworks_vyos
+      image: vyos:2026.02
+      mgmt-ipv4: 172.3.4.31
+      startup-config: ./config/fw1/config.boot
+      env:
+        QEMU_MEMORY: "2048"
+        QEMU_SMP: "2"
+        BOOT_DELAY: "10"
+    fw2:
+      kind: vyosnetworks_vyos
+      image: vyos:2026.02
+      mgmt-ipv4: 172.3.4.32
+      startup-config: ./config/fw2/config.boot
+      env:
+        QEMU_MEMORY: "2048"
+        QEMU_SMP: "2"
+        BOOT_DELAY: "25"
+    h1:
+      kind: linux
+      image: ubuntu-host-sshd-http-snmp:latest
+      mgmt-ipv4: 172.3.4.21
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./host-init:/host-init:ro
+    h2:
+      kind: linux
+      image: ubuntu-host-sshd-http-snmp:latest
+      mgmt-ipv4: 172.3.4.22
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./host-init:/host-init:ro
+    h3:
+      kind: linux
+      image: ubuntu-host-sshd-http-snmp:latest
+      mgmt-ipv4: 172.3.4.23
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./host-init:/host-init:ro
+    h4:
+      kind: linux
+      image: ubuntu-host-sshd-http-snmp:latest
+      mgmt-ipv4: 172.3.4.24
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./host-init:/host-init:ro
+    h5:
+      kind: linux
+      image: ubuntu-host-sshd-http-snmp:latest
+      mgmt-ipv4: 172.3.4.25
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./host-init:/host-init:ro
+    dns1:
+      kind: linux
+      image: andyshinn/dnsmasq:latest
+      mgmt-ipv4: 172.3.4.53
+      dns:
+        servers:
+        - 172.3.4.53
+        search:
+        - lab.local
+      binds:
+      - ./dnsmasq:/etc/dnsmasq.d
+      cmd: "-k --log-facility=- --conf-file=/etc/dnsmasq.d/lab.conf"
+  links:
+  - endpoints:
+    - r1:eth1
+    - r2:eth1
+  - endpoints:
+    - r1:eth2
+    - r3:eth1
+  - endpoints:
+    - r1:eth3
+    - r4:eth1
+  - endpoints:
+    - r1:eth4
+    - fw1:eth1
+  - endpoints:
+    - fw1:eth2
+    - h1:eth1
+  - endpoints:
+    - fw1:eth3
+    - h2:eth1
+  - endpoints:
+    - r2:eth2
+    - h3:eth1
+  - endpoints:
+    - r3:eth2
+    - fw2:eth1
+  - endpoints:
+    - fw2:eth2
+    - h4:eth1
+  - endpoints:
+    - r4:eth2
+    - h5:eth1

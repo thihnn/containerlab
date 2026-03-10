@@ -1,0 +1,39 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-xai-lab10-dns1:
+          ansible_host: 172.3.4.53
+        clab-xai-lab10-h1:
+          ansible_host: 172.3.4.21
+        clab-xai-lab10-h2:
+          ansible_host: 172.3.4.22
+        clab-xai-lab10-h3:
+          ansible_host: 172.3.4.23
+        clab-xai-lab10-h4:
+          ansible_host: 172.3.4.24
+        clab-xai-lab10-h5:
+          ansible_host: 172.3.4.25
+        clab-xai-lab10-r1:
+          ansible_host: 172.3.4.11
+        clab-xai-lab10-r2:
+          ansible_host: 172.3.4.12
+        clab-xai-lab10-r3:
+          ansible_host: 172.3.4.13
+        clab-xai-lab10-r4:
+          ansible_host: 172.3.4.14
+    vyosnetworks_vyos:
+      vars:
+        # ansible_connection: set ansible_connection variable if required
+        ansible_user: admin
+        ansible_password: admin
+      hosts:
+        clab-xai-lab10-fw1:
+          ansible_host: 172.3.4.31
+        clab-xai-lab10-fw2:
+          ansible_host: 172.3.4.32

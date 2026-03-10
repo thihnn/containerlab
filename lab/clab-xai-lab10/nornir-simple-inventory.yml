@@ -1,0 +1,61 @@
+---
+dns1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.53
+h1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.21
+h2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.22
+h3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.23
+h4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.24
+h5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.25
+r1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.11
+r2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.12
+r3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.13
+r4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.3.4.14
+fw1:
+    username: admin
+    password: admin
+    platform: vyosnetworks_vyos
+    hostname: 172.3.4.31
+fw2:
+    username: admin
+    password: admin
+    platform: vyosnetworks_vyos
+    hostname: 172.3.4.32

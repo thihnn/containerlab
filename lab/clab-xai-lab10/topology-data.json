@@ -1,0 +1,679 @@
+{
+  "name": "xai-lab10",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "lab-mgmt",
+        "bridge": "br-15d2bd511dd2",
+        "ipv4-subnet": "172.3.4.0/24",
+        "ipv4-gw": "172.3.4.1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPnvQgLuOc+YHZdDfgOpZoDEflj7QvrydIFT0NXpUna/","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCkATDx5UA8WjKx0YxGsA6q/5NKIUrx16xufj8SZtjei1G39zWVj9UVa1y+srnP486kiKD7LbpYPZF8t9PjPiqNmKRla/4ANsRuPLDPqO9lc2XVP4FmkXCHY6pF4OVat7r/UeWbJHrjTeKatsgxfX1T+wx9kVCEvbX5XF89Mv3wmjLCyKgRGZXjJyeuvqgEJXQkhP78TPy0M5zb3GG0to2Kkd1jovVoxnmAWewlBqPwIRUYdemxKW/y/DIr5pV/r1r+cFW/7566l9CjRi8vJF3IyS8cXCLwnHboHmU4MSvVEcKVHB60oOHoYoOsN88ZxtjUZhYLaMAbJb0GhU3Fh/jLOvBdB+hYIMelU71Kj2CHAp+kFCqV7q0wVp9CwXTFTrgB+Xxzyg1XITxizC5FiTPnFSvKmfRjRwSwSGPsfVPLpbc6XCzEHphCpkMgd2qwPXWIdAJgscT/yrRucM7qxMPAJF/N6TFhBT/r+x+EVtnJcm7ccOjSyoyUtjPSnrp91rHq3Cdl6wV7TlmtFJdhtipUJEInxZiRlScm3tzRrxbOFa5wl6JaOPUX4CVWeBQPkFAwn9PhV9uY4udcGQIcUG3wTSe5o8RWmbzNR4Y4e83SB9yrJVRok5AfYWrU2VmtFHGYe5uZ/AOVsjbCpnYO/CXb16U1W9OBPgysQs3+0jkKbQ=="],
+  "nodes": {
+    "dns1": {
+      "index": "0",
+      "shortname": "dns1",
+      "longname": "clab-xai-lab10-dns1",
+      "fqdn": "dns1.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/dns1",
+      "kind": "linux",
+      "image": "andyshinn/dnsmasq:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.53",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/dns1",
+        "clab-node-longname": "clab-xai-lab10-dns1",
+        "clab-node-name": "dns1",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 53,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 53,
+          "protocol": "udp"
+        }
+      ]
+    },
+    "fw1": {
+      "index": "1",
+      "shortname": "fw1",
+      "longname": "clab-xai-lab10-fw1",
+      "fqdn": "fw1.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/fw1",
+      "kind": "vyosnetworks_vyos",
+      "image": "vyos:2026.02",
+      "mgmt-net": "",
+      "mgmt-intf": "eth0",
+      "mgmt-ipv4-address": "172.3.4.31",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "vyosnetworks_vyos",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/fw1",
+        "clab-node-longname": "clab-xai-lab10-fw1",
+        "clab-node-name": "fw1",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+      ]
+    },
+    "fw2": {
+      "index": "2",
+      "shortname": "fw2",
+      "longname": "clab-xai-lab10-fw2",
+      "fqdn": "fw2.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/fw2",
+      "kind": "vyosnetworks_vyos",
+      "image": "vyos:2026.02",
+      "mgmt-net": "",
+      "mgmt-intf": "eth0",
+      "mgmt-ipv4-address": "172.3.4.32",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "vyosnetworks_vyos",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/fw2",
+        "clab-node-longname": "clab-xai-lab10-fw2",
+        "clab-node-name": "fw2",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+      ]
+    },
+    "h1": {
+      "index": "3",
+      "shortname": "h1",
+      "longname": "clab-xai-lab10-h1",
+      "fqdn": "h1.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h1",
+      "kind": "linux",
+      "image": "ubuntu-host-sshd-http-snmp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.21",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h1",
+        "clab-node-longname": "clab-xai-lab10-h1",
+        "clab-node-name": "h1",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 161,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "h2": {
+      "index": "4",
+      "shortname": "h2",
+      "longname": "clab-xai-lab10-h2",
+      "fqdn": "h2.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h2",
+      "kind": "linux",
+      "image": "ubuntu-host-sshd-http-snmp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.22",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h2",
+        "clab-node-longname": "clab-xai-lab10-h2",
+        "clab-node-name": "h2",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 161,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "h3": {
+      "index": "5",
+      "shortname": "h3",
+      "longname": "clab-xai-lab10-h3",
+      "fqdn": "h3.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h3",
+      "kind": "linux",
+      "image": "ubuntu-host-sshd-http-snmp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.23",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h3",
+        "clab-node-longname": "clab-xai-lab10-h3",
+        "clab-node-name": "h3",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 161,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "h4": {
+      "index": "6",
+      "shortname": "h4",
+      "longname": "clab-xai-lab10-h4",
+      "fqdn": "h4.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h4",
+      "kind": "linux",
+      "image": "ubuntu-host-sshd-http-snmp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.24",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h4",
+        "clab-node-longname": "clab-xai-lab10-h4",
+        "clab-node-name": "h4",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 161,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "h5": {
+      "index": "7",
+      "shortname": "h5",
+      "longname": "clab-xai-lab10-h5",
+      "fqdn": "h5.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h5",
+      "kind": "linux",
+      "image": "ubuntu-host-sshd-http-snmp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.25",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/h5",
+        "clab-node-longname": "clab-xai-lab10-h5",
+        "clab-node-name": "h5",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 161,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "r1": {
+      "index": "8",
+      "shortname": "r1",
+      "longname": "clab-xai-lab10-r1",
+      "fqdn": "r1.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r1",
+      "kind": "linux",
+      "image": "ubuntu-frr-sshd:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r1",
+        "clab-node-longname": "clab-xai-lab10-r1",
+        "clab-node-name": "r1",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "r2": {
+      "index": "9",
+      "shortname": "r2",
+      "longname": "clab-xai-lab10-r2",
+      "fqdn": "r2.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r2",
+      "kind": "linux",
+      "image": "ubuntu-frr-sshd:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r2",
+        "clab-node-longname": "clab-xai-lab10-r2",
+        "clab-node-name": "r2",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "r3": {
+      "index": "10",
+      "shortname": "r3",
+      "longname": "clab-xai-lab10-r3",
+      "fqdn": "r3.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r3",
+      "kind": "linux",
+      "image": "ubuntu-frr-sshd:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r3",
+        "clab-node-longname": "clab-xai-lab10-r3",
+        "clab-node-name": "r3",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "r4": {
+      "index": "11",
+      "shortname": "r4",
+      "longname": "clab-xai-lab10-r4",
+      "fqdn": "r4.xai-lab10.io",
+      "group": "",
+      "labdir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r4",
+      "kind": "linux",
+      "image": "ubuntu-frr-sshd:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.3.4.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-15d2bd511dd2",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/xsi/xai/lab/lab/clab-xai-lab10/r4",
+        "clab-node-longname": "clab-xai-lab10-r4",
+        "clab-node-name": "r4",
+        "clab-node-type": "",
+        "clab-owner": "xsi",
+        "clab-topo-file": "/home/xsi/xai/lab/lab/topo.clab.yml",
+        "containerlab": "xai-lab10"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "r1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:33:5b:ad",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:18:eb:35",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:ba:c7:54",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:0c:a2:9a",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:c5:ab:ba",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b2:7b:d0",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:a6:b1:33",
+          "peer": "z"
+        },
+        "z": {
+          "node": "fw1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:06:87:3a",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fw1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:54:ed:69",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:4d:88:29",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fw1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:8d:30:3c",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c9:e6:84",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:c2:59:ee",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:e7:79:be",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r3",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:6c:3d:83",
+          "peer": "z"
+        },
+        "z": {
+          "node": "fw2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:f2:7c:02",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fw2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:8b:2d:94",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:15:da:88",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "r4",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:bc:ba:a2",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h5",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:33:cb:e9",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

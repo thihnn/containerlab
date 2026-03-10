@@ -1,0 +1,13 @@
+zebra=yes
+ospfd=yes
+staticd=yes
+bgpd=no
+isisd=no
+ripd=no
+ripngd=no
+ospf6d=no
+pimd=no
+ldpd=no
+bfdd=no
+fabricd=no
+vtysh_enable=yes
