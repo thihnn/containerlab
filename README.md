@@ -36,6 +36,8 @@ Prerequisites
 - Optional verification tools: dig, ping, snmpwalk, nmap
 - To build VyOS image from ISO: bsdtar and sqfs2tar
 
+> **Note:** this repository uses Git LFS to store the VyOS ISO and other large binaries. Make sure you have `git-lfs` installed and run `git lfs install` after cloning.
+
 Images
 - Local images built by the repo:
   - ubuntu-frr-sshd:latest

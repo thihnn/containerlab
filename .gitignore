@@ -1,0 +1,7 @@
+# ignore TLS keys and lab runtime data
+lab/clab-xai-lab10/.tls/
+# ignore generated host configs/inventories
+lab/clab-xai-lab10/ansible-inventory.yml
+lab/clab-xai-lab10/authorized_keys
+lab/clab-xai-lab10/topology-data.json
+lab/clab-xai-lab10/nornir-simple-inventory.yml
